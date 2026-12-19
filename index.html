@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood and Stress Journal</title>
+  <meta name="description" content="Log daily mood ratings and short notes to spot weekly stress triggers and positive habits.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232D6A5B'/%3E%3Cpath d='M9 17c2.5-5 5.5 4 8-3s4.5 5 6 1' fill='none' stroke='%23F7F6F2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 13c2.5-5 5.5 4 8-3s4.5 5 8 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="19" r="1.4" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title" id="app-title">Mood and Stress Journal</h1>
+            <p class="brand-subtitle">Spot weekly triggers &amp; build calmer habits</p>
+          </div>
+        </div>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button type="button" class="nav-tab is-active" data-view="journal" aria-selected="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Journal</span>
+          </button>
+          <button type="button" class="nav-tab" data-view="insights" aria-selected="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 19h16M7 16v-5M12 16V7M17 16v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Weekly Insights</span>
+          </button>
+          <button type="button" class="nav-tab" data-view="history" aria-selected="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>History</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <span class="streak-pill" id="header-streak" title="Current consecutive logging streak">
+            <span class="streak-dot" aria-hidden="true"></span>
+            <span id="streak-text">0-day streak</span>
+          </span>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle color theme">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.2 14.5A8.5 8.5 0 1 1 9.5 3.8a6.8 6.8 0 0 0 10.7 10.7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container main-content">
+      <!-- Demo Data Banner (shown when sample data is loaded) -->
+      <div class="demo-banner" id="demo-banner" hidden>
+        <div class="demo-banner-text">
+          <strong>Sample entries loaded</strong> — Explore 14 days of realistic mood logs to preview weekly insights, or clear them to start fresh.
+        </div>
+        <div class="demo-banner-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="dismiss-demo-banner">Dismiss</button>
+          <button type="button" class="btn btn-sm btn-outline" id="clear-demo-btn">Start fresh</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: DAILY JOURNAL -->
+      <section class="view-section is-active" id="view-journal" data-view-panel="journal" aria-labelledby="journal-heading">
+        <div class="journal-grid">
+          <!-- Check-in Form Card -->
+          <div class="card card-elevated check-in-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow" id="form-mode-label">Daily check-in</p>
+                <h2 id="journal-heading" class="section-title">How are you feeling today?</h2>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" id="cancel-edit-btn" hidden>Cancel edit</button>
+            </div>
+
+            <form id="entry-form" novalidate>
+              <input type="hidden" id="entry-id" value="">
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="entry-date">Date</label>
+                  <input type="date" id="entry-date" name="date" required>
+                  <span class="field-error" id="error-date" role="alert"></span>
+                </div>
+                <div class="field field-compact">
+                  <label for="entry-time-slot">Part of day</label>
+                  <select id="entry-time-slot" name="timeSlot">
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening" selected>Evening</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label>Mood rating <span class="required-mark">*</span></label>
+                  <span class="scale-readout" id="mood-readout">Select 1–5</span>
+                </div>
+                <div class="rating-group" id="mood-selector" role="radiogroup" aria-label="Mood rating from 1 very low to 5 great"></div>
+                <span class="field-error" id="error-mood" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label>Stress level <span class="required-mark">*</span></label>
+                  <span class="scale-readout" id="stress-readout">Select 1–5</span>
+                </div>
+                <div class="rating-group rating-group-stress" id="stress-selector" role="radiogroup" aria-label="Stress level from 1 calm to 5 overwhelmed"></div>
+                <span class="field-error" id="error-stress" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="custom-trigger-input">Stress triggers</label>
+                  <span class="field-hint">What weighed on you?</span>
+                </div>
+                <div class="chip-grid" id="trigger-chips"></div>
+                <div class="inline-add">
+                  <input type="text" id="custom-trigger-input" maxlength="28" placeholder="Add custom trigger (e.g., Commute)">
+                  <button type="button" class="btn btn-sm btn-outline" id="add-trigger-btn">Add</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="custom-habit-input">Positive habits</label>
+                  <span class="field-hint">What helped today?</span>
+                </div>
+                <div class="chip-grid" id="habit-chips"></div>
+                <div class="inline-add">
+                  <input type="text" id="custom-habit-input" maxlength="28" placeholder="Add custom habit (e.g., Reading)">
+                  <button type="button" class="btn btn-sm btn-outline" id="add-habit-btn">Add</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="entry-note">Short note</label>
+                  <span class="char-count" id="note-counter">0 / 500</span>
+                </div>
+                <textarea id="entry-note" name="note" rows="3" maxlength="500" placeholder="Capture one or two lines about what shaped your mood today..."></textarea>
+                <span class="field-error" id="error-note" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="save-entry-btn">Save check-in</button>
+                <button type="button" class="btn btn-ghost" id="reset-form-btn">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Snapshot Column -->
+          <div class="snapshot-column">
+            <div class="kpi-grid-compact">
+              <div class="card kpi-card">
+                <span class="kpi-label">7-Day Avg Mood</span>
+                <div class="kpi-value-row">
+                  <strong class="kpi-value" id="quick-avg-mood">—</strong>
+                  <span class="kpi-delta" id="quick-mood-delta"></span>
+                </div>
+                <span class="kpi-sub">out of 5</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">7-Day Avg Stress</span>
+                <div class="kpi-value-row">
+                  <strong class="kpi-value" id="quick-avg-stress">—</strong>
+                  <span class="kpi-delta" id="quick-stress-delta"></span>
+                </div>
+                <span class="kpi-sub">out of 5 (lower is calmer)</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header compact">
+                <div>
+                  <h3 class="card-title">This week at a glance</h3>
+                  <p class="card-subtitle">Mood &amp; stress rhythm over the last 7 days</p>
+                </div>
+                <button type="button" class="link-btn" data-jump-view="insights">Full insights &rarr;</button>
+              </div>
+              <div class="chart-box" id="quick-trend-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header compact">
+                <div>
+                  <h3 class="card-title">Recent entries</h3>
+                  <p class="card-subtitle">Your latest daily check-ins</p>
+                </div>
+                <button type="button" class="link-btn" data-jump-view="history">View all &rarr;</button>
+              </div>
+              <div id="recent-entries-list" class="entries-compact-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: WEEKLY INSIGHTS -->
+      <section class="view-section" id="view-insights" data-view-panel="insights" aria-labelledby="insights-heading" hidden>
+        <div class="section-toolbar">
+          <div>
+            <p class="eyebrow">Pattern spotting</p>
+            <h2 id="insights-heading" class="section-title">Weekly Insights &amp; Triggers</h2>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Time range">
+            <button type="button" class="seg-btn is-active" data-range="7">7 days</button>
+            <button type="button" class="seg-btn" data-range="14">14 days</button>
+            <button type="button" class="seg-btn" data-range="30">30 days</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="card kpi-card">
+            <span class="kpi-label">Average Mood</span>
+            <div class="kpi-value-row">
+              <strong class="kpi-value" id="ins-avg-mood">—</strong>
+              <span class="kpi-delta" id="ins-mood-delta"></span>
+            </div>
+            <span class="kpi-sub" id="ins-mood-sub">vs previous period</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Average Stress</span>
+            <div class="kpi-value-row">
+              <strong class="kpi-value" id="ins-avg-stress">—</strong>
+              <span class="kpi-delta" id="ins-stress-delta"></span>
+            </div>
+            <span class="kpi-sub" id="ins-stress-sub">vs previous period</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Entries Logged</span>
+            <div class="kpi-value-row">
+              <strong class="kpi-value" id="ins-total-entries">0</strong>
+            </div>
+            <span class="kpi-sub" id="ins-coverage-sub">0% of days</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Calm Days</span>
+            <div class="kpi-value-row">
+              <strong class="kpi-value" id="ins-calm-days">0</strong>
+            </div>
+            <span class="kpi-sub">Stress rated 2 or lower</span>
+          </div>
+        </div>
+
+        <!-- Plain-English Weekly Takeaways -->
+        <div class="card takeaways-card">
+          <div class="card-header compact">
+            <div>
+              <h3 class="card-title">Key takeaways</h3>
+              <p class="card-subtitle">Highlights computed automatically from your logged patterns</p>
+            </div>
+          </div>
+          <ul class="takeaways-list" id="takeaways-list"></ul>
+        </div>
+
+        <!-- Main Trend Chart -->
+        <div class="card">
+          <div class="card-header compact">
+            <div>
+              <h3 class="card-title">Mood vs. Stress over time</h3>
+              <p class="card-subtitle">Hover or focus points to inspect individual day ratings</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-mood"></span>Mood</span>
+              <span class="legend-item"><span class="legend-swatch swatch-stress"></span>Stress</span>
+            </div>
+          </div>
+          <div class="chart-box chart-box-tall" id="main-trend-chart"></div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Stress Triggers Impact -->
+          <div class="card">
+            <div class="card-header compact">
+              <div>
+                <h3 class="card-title">Top stress triggers</h3>
+                <p class="card-subtitle">Tags linked to your highest stress ratings</p>
+              </div>
+            </div>
+            <div id="triggers-chart"></div>
+          </div>
+
+          <!-- Positive Habits Impact -->
+          <div class="card">
+            <div class="card-header compact">
+              <div>
+                <h3 class="card-title">Most helpful habits</h3>
+                <p class="card-subtitle">Habits linked to higher mood &amp; lower stress</p>
+              </div>
+            </div>
+            <div id="habits-chart"></div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Weekday Rhythm -->
+          <div class="card">
+            <div class="card-header compact">
+              <div>
+                <h3 class="card-title">Day-of-week pattern</h3>
+                <p class="card-subtitle">Average mood &amp; stress grouped by weekday</p>
+              </div>
+            </div>
+            <div id="weekday-chart"></div>
+          </div>
+
+          <!-- Mood Distribution -->
+          <div class="card">
+            <div class="card-header compact">
+              <div>
+                <h3 class="card-title">Mood distribution</h3>
+                <p class="card-subtitle">Share of entries at each rating level</p>
+              </div>
+            </div>
+            <div id="distribution-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HISTORY & EXPORT -->
+      <section class="view-section" id="view-history" data-view-panel="history" aria-labelledby="history-heading" hidden>
+        <div class="section-toolbar">
+          <div>
+            <p class="eyebrow">All logs</p>
+            <h2 id="history-heading" class="section-title">Journal History &amp; Backup</h2>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="export-csv-btn">Export CSV</button>
+            <button type="button" class="btn btn-sm btn-outline" id="export-json-btn">Export JSON</button>
+            <label class="btn btn-sm btn-outline file-btn" for="import-json-input">
+              Import JSON
+              <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+            </label>
+          </div>
+        </div>
+
+        <div class="card filters-card">
+          <div class="filters-grid">
+            <div class="field">
+              <label for="filter-search">Search notes</label>
+              <input type="search" id="filter-search" placeholder="Search notes, triggers, habits...">
+            </div>
+            <div class="field">
+              <label for="filter-mood">Mood</label>
+              <select id="filter-mood">
+                <option value="all">All moods</option>
+                <option value="5">5 — Great</option>
+                <option value="4">4 — Good</option>
+                <option value="3">3 — Okay</option>
+                <option value="2">2 — Low</option>
+                <option value="1">1 — Rough</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-stress">Stress</label>
+              <select id="filter-stress">
+                <option value="all">All stress levels</option>
+                <option value="high">High (4–5)</option>
+                <option value="medium">Moderate (3)</option>
+                <option value="low">Calm (1–2)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-tag">Tag</label>
+              <select id="filter-tag">
+                <option value="all">All tags</option>
+              </select>
+            </div>
+          </div>
+          <div class="filters-footer">
+            <span id="history-count-label" class="muted-text">Showing 0 entries</span>
+            <div class="filters-footer-actions">
+              <button type="button" class="btn btn-sm btn-ghost" id="clear-filters-btn">Reset filters</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="load-sample-btn">Load sample week</button>
+              <button type="button" class="btn btn-sm btn-danger-ghost" id="delete-all-btn">Clear all data</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <span>Mood and Stress Journal &mdash; Private by design. All entries stay in your browser's local storage.</span>
+        <span class="footer-note">Export JSON anytime to back up your journal.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal-dialog" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <h3 id="modal-title" class="modal-title">Confirm action</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modal-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

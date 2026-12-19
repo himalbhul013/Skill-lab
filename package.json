@@ -1,0 +1,23 @@
+{
+  "name": "mood-and-stress-journal",
+  "version": "1.0.0",
+  "description": "Log daily mood ratings and short notes to spot weekly stress triggers and positive habits.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "check": "node --check server.js && node --check js/config.js && node --check js/storage.js && node --check js/analytics.js && node --check js/charts.js && node --check js/ui.js && node --check js/app.js"
+  },
+  "keywords": [
+    "mood-tracker",
+    "stress-journal",
+    "mental-wellness",
+    "habits",
+    "analytics",
+    "web-app"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
